@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    box-sizing: border-box; /* Ayuda a que el padding no rompa el ancho */
+}
+
+header {
+    background-color: white;
+    display: flex;
+    flex-direction: column; /* Por defecto móvil: uno bajo otro */
+    align-items: center;    /* Centrado horizontal por defecto */
+    padding: 10px;
+}
+
+.logo {
+    height: auto;
+    display: block;
+}
+
+/* --- 1. MÓVIL (Por defecto) --- */
+/* La imagen se encoja a la mitad y centrada */
+.logo {
+    width: 25%; /* Ajusta este % según el tamaño original para que se vea "a la mitad" */
+}
+
+/* --- 2. TABLET (min-width: 768px) --- */
+/* Arriba centrada y ajustada */
+@media (min-width: 768px) {
+    .logo {
+        width: 50%; /* Más grande que en móvil, sigue centrada por el 'align-items' del header */
+    }
+}
+
+/* --- 3. ESCRITORIO (min-width: 1024px) --- */
+/* Arriba a la izquierda */
+@media (min-width: 1024px) {
+    header {
+        flex-direction: row;      /* Logo y Nav en la misma línea */
+        justify-content: flex-start; /* Todo hacia la izquierda */
+        align-items: center;
+        height: 120px;
+    }
+
+    .logo {
+        width: 150px; /* Tamaño específico para que no se vea gigante */
+        margin-left: 20px; /* Separación del borde izquierdo */
+    }
+
+    nav {
+        margin-left: auto; /* Esto empuja el menú a la derecha si lo deseas, o quítalo para que siga al logo */
+    }
+}
+
+/* Estilos de tu Nav que ya tenías */
+nav {
+    background-color: black;
+    width: 100%; /* En móvil y tablet ocupa todo el ancho */
+}
+
+@media (min-width: 1024px) {
+    nav { width: auto; } /* En PC solo ocupa su contenido */
+}
+
+nav ul {
+    list-style: none;
+    padding: 5px;
+    display: flex;
+    justify-content: center;
+}
+
+li a {
+    color: white;
+    margin: 15px; /* Reducido un poco para que quepa mejor */
+    font-size: 20px;
+    text-decoration: none;
+}
+
+
+/** {
+    margin: 0;
+}
+
+
+
+header {
+    display: block;
+    background-color:white;
+    margin: auto;
+    height: 120px;
+
+}
+nav {
+    display: inline;
+    background-color: black;
+    margin: auto;
+}
+
+nav ul {
+    list-style: none;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+}
+
+li a {
+    color: rgb(255, 255, 255);
+    margin: 30px;
+    font-size: 25px;
+    text-decoration: none;
+}

@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image     : url(./queryaniamdoimg/fondo.jpg);
+  background-position  : center;
+  background-attachment: fixed;
+  background-repeat    : no-repeat;
+  background-size      : cover; /* ← AÑADIDO: el fondo cubre toda la pantalla */
+}
+
+.padre {
+  position: fixed;
+  bottom  : 20vh;
+}
+
+/* ============================================
+   BASE (< 150px): solo el fondo, todo oculto
+   ============================================ */
+
+.planta1,
+.pelota,
+.mano,
+.zombie,
+.explosion,
+.boom {
+  display: none;
+}
+
+
+/* ============================================
+   A PARTIR DE AQUÍ: solo declaramos los CAMBIOS
+   No hace falta repetir display: none de lo que
+   ya estaba oculto desde los estilos base.
+   ============================================ */
+
+
+/* 150px — aparece la planta */
+@media (min-width: 150px) {
+
+  .planta1 {
+    display : block;
+    position: fixed;
+    width   : 150px;
+    bottom  : 0;
+  }
+}
+
+
+/* 241px — aparece la pelota */
+@media (min-width: 241px) {
+
+  .pelota {
+    display    : block;
+    position   : fixed;
+    width      : 50px;
+    margin-top : 20px;
+    margin-left: 150px;
+  }
+}
+
+
+/* 281px — la pelota empieza a rotar y alejarse */
+@media (min-width: 281px) {
+  .pelota {
+    margin-left: 200px;
+    transform  : rotate(20deg);
+  }
+}
+
+
+/* 350px — la planta empieza a salir por la izquierda */
+@media (min-width: 350px) {
+
+  .planta1 {
+    margin-left: -50px;
+  }
+
+  .pelota {
+    margin-left: 300px;
+    transform  : rotate(40deg);
+  }
+}
+
+
+/* 450px — la planta casi ha desaparecido */
+@media (min-width: 450px) {
+
+  .planta1 {
+    margin-left: -100px;
+  }
+
+  .pelota {
+    transform: rotate(60deg);
+  }
+}
+
+
+/* 550px — la planta se va, aparece la mano zombie */
+@media (min-width: 550px) {
+
+  .planta1 {
+    display: none;
+  }
+
+  .pelota {
+    transform: rotate(80deg);
+  }
+
+  .mano {
+    display    : block;
+    position   : fixed;
+    width      : 150px;
+    margin-left: 150px;
+    bottom     : 0;
+  }
+}
+
+
+/* 651px — mano desaparece, aparece el zombie */
+@media (min-width: 651px) {
+
+  .mano {
+    display: none;
+  }
+
+  .pelota {
+    transform: rotate(90deg);
+  }
+
+  .zombie {
+    display    : block;
+    position   : fixed;
+    width      : 150px;
+    margin-left: 150px;
+  }
+}
+
+
+/* 750px — el zombie se acerca */
+@media (min-width: 750px) {
+
+  .pelota {
+    margin-left: 350px;
+    transform  : rotate(110deg);
+  }
+
+  .zombie {
+    margin-left: 100px;
+  }
+}
+
+
+/* 850px — el zombie más cerca */
+@media (min-width: 850px) {
+
+  .pelota {
+    margin-left: 400px;
+    transform  : rotate(120deg);
+  }
+
+  .zombie {
+    margin-left: 50px;
+  }
+}
+
+
+/* 950px — el zombie casi en el centro */
+@media (min-width: 950px) {
+  .pelota {
+    margin-left: 450px;
+    transform  : rotate(130deg);
+  }
+  .zombie {
+    margin-left: 0;
+  }
+}
+
+
+/* 1001px — ¡IMPACTO! pelota y zombie desaparecen, explosión */
+@media (min-width: 1001px) {
+
+  .pelota {
+    display: none;
+  }
+
+  .zombie {
+    display: none;
+  }
+
+  .explosion {
+    display    : block;
+    position   : fixed;
+    width      : 300px;
+    margin-left: 400px;
+    bottom     : 40px;
+  }
+}
+
+
+/* 1050px — explosión más grande */
+@media (min-width: 1050px) {
+
+  .explosion {
+    width      : 400px;
+    margin-left: 360px;
+  }
+}
+
+
+/* 1100px — explosión aún más grande */
+@media (min-width: 1100px) {
+
+  .explosion {
+    width      : 600px;
+    margin-left: 320px;
+  }
+}
+
+
+/* 1200px — explosión máxima */
+@media (min-width: 1200px) {
+
+  .explosion {
+    width      : 800px;
+    margin-left: 300px;
+  }
+}
+
+
+/* 1300px — FIN */
+@media (min-width: 1300px) {
+
+  .explosion {
+    display: none;
+  }
+
+  .boom {
+    display    : block;
+    font-family: 'Silkscreen', cursive;
+    font-size  : 800%;
+    margin-left: 40%;
+    color      : red;
+  }
+}

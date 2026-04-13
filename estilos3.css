@@ -1,0 +1,41 @@
+/* --- 3. ESCRITORIO (min-width: 1024px) --- */
+@media (min-width: 1024px) {
+    header {
+        flex-direction: column;   /* Pone el Nav DEBAJO del logo */
+        align-items: center;      /* Centra el logo y el nav horizontalmente */
+        height: auto;             /* Ajusta el alto al contenido */
+        padding: 40px 0 0 0;      /* Espacio arriba del logo */
+    }
+
+    .logo {
+        width: 300px;             /* Mucho más grande para que se vea bien */
+        margin-bottom: 30px;      /* Espacio entre el logo y el menú negro */
+        margin-left: 0;           /* Elimina el margen que lo movía */
+    }
+
+    nav {
+        width: 100%;              /* Ocupa todo el ancho de la pantalla */
+        margin-left: 0;           /* Elimina el empuje a la derecha */
+    }
+
+    nav ul {
+        justify-content: center;  /* Centra los 4 botones (Inicio, etc.) */
+        gap: 50px;                /* Espacio elegante entre palabras */
+    }
+}
+
+/* --- 4. FOOTER (Fuera de las media queries para que afecte a todos) --- */
+footer {
+    display: none; /* Por defecto se oculta (Móvil) */
+}
+
+@media (min-width: 768px) {
+    footer {
+        display: flex;            /* Aparece en Tablet y Desktop */
+        justify-content: center;  /* Centra "CAS Training" horizontalmente */
+        padding: 40px;
+        background-color: white;
+        width: 100%;
+        margin-top: 50px;         /* Lo separa del resto del contenido */
+    }
+}

@@ -1,0 +1,131 @@
+css
+/* --- RESET BASE --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    background-color: white;
+}
+
+.logo {
+    display: block;
+    height: auto;
+}
+
+nav {
+    background-color: black;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    display: block;
+    padding: 15px;
+}
+
+/* --- 1. MÓVIL (Por defecto) --- 
+   Requisito: Nav ABAJO y ancho completo.
+*/
+header {
+    flex-direction: column; /* Logo arriba, Nav abajo */
+    align-items: center;
+}
+
+.logo {
+    width: 50%; /* Logo visible en móvil */
+    margin: 20px 0;
+}
+
+nav {
+    width: 100%;
+    position: fixed; /* Lo fijamos abajo para cumplir "que esté abajo" */
+    bottom: 0;
+}
+
+nav ul {
+    justify-content: space-around; /* Reparte los 4 ítems en el ancho */
+}
+
+/* --- 2. TABLET (768px a 1023px) --- 
+   Requisito: Lateral en columna a la derecha.
+*/
+@media (min-width: 768px) and (max-width: 1023px) {
+    header {
+        flex-direction: row; /* Logo y Nav en la misma fila */
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    nav {
+        width: 150px; /* Ancho fijo para la columna */
+        height: auto;
+        position: static; /* Quitamos el fixed de móvil */
+    }
+
+    nav ul {
+        flex-direction: column; /* Convertir a columna */
+        align-items: flex-end; /* Alineado a la derecha */
+    }
+}
+
+/* --- 3. ESCRITORIO (1024px o más) --- 
+   Requisito: Arriba, todo el ancho, DEBAJO del logo.
+*/
+@media (min-width: 1024px) {
+    header {
+        flex-direction: column; /* Volvemos a columna para que el nav quede debajo */
+        padding: 0;
+    }
+
+    .logo {
+        width: 250px; /* Logo más grande en PC */
+        margin: 30px auto; /* Centrado arriba */
+    }
+
+    nav {
+        width: 100%;
+        position: static;
+    }
+
+    nav ul {
+        flex-direction: row; /* Volver a fila */
+        justify-content: center; /* Centrar ítems en el ancho total */
+        gap: 40px;
+    }
+}
+/* --- 4. FOOTER --- */
+
+/* Por defecto (Móvil): QUE SE OCULTE */
+footer {
+    display: none; 
+}
+
+/* Para Tablet (768px en adelante) y Desktop */
+@media (min-width: 768px) {
+    footer {
+        display: flex;         /* Se vuelve visible */
+        justify-content: center; /* Centrado horizontal */
+        align-items: center;     /* Centrado vertical */
+        background-color: #f1f1f1; /* Un gris claro para diferenciarlo */
+        height: 60px;
+        width: 100%;
+        border-top: 1px solid #ddd;
+        font-weight: bold;
+        color: #333;
+    }
+}

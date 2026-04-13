@@ -1,0 +1,143 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- REQUISITO 1: LOGO --- */
+.logo {
+    display: block;
+    height: auto;
+}
+
+/* --- REQUISITO 2: NAV --- */
+nav {
+    background-color: black;
+    width: 100%;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    display: block;
+}
+
+/* --- REQUISITO 3: FOOTER --- */
+footer {
+    width: 100%;
+    padding: 20px;
+    background-color: #eee;
+    margin-top: auto; /* Empuja el footer al final */
+}
+
+footer div {
+    text-align: center; /* Texto centrado */
+}
+
+/* CONFIGURACIÓN POR DISPOSITIVO */
+
+/* --- A. MÓVIL (Por defecto) --- */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo {
+    width: 25%; /* Imagen se encoja a la mitad (ajustado de tu 50%) */
+    margin: 20px 0;
+}
+
+nav {
+    width: 100%;
+    position: fixed; /* Menú abajo */
+    bottom: 0;
+}
+
+nav ul {
+    justify-content: space-around;
+}
+
+footer {
+    display: none; /* Se oculta en móvil */
+}
+
+/* --- B. TABLET (min-width: 768px) --- */
+@media (min-width: 768px) {
+    header {
+        flex-direction: row; /* Para poder poner el nav al lado */
+        justify-content: center; /* Centra el logo */
+        position: relative;
+        padding: 20px;
+    }
+
+    .logo {
+        width: 50%; /* Centrada y ajustada */
+    }
+
+    nav {
+        width: auto;
+        position: absolute; /* Para moverlo al lateral derecho */
+        right: 0;
+        top: 20px;
+        background: transparent;
+    }
+
+    nav ul {
+        flex-direction: column; /* Forma de columna */
+        align-items: flex-end;
+    }
+
+    nav ul li a { color: black; } /* Color negro para que se vea sobre blanco */
+
+    footer {
+        display: flex; /* Se muestra en tablet */
+        justify-content: center;
+    }
+}
+
+/* --- C. ESCRITORIO (min-width: 1024px) --- */
+@media (min-width: 1024px) {
+    header {
+        flex-direction: column; /* Nav debajo del logo */
+        align-items: flex-start; /* Logo arriba a la izquierda */
+        padding: 20px;
+    }
+
+    .logo {
+        width: 200px; /* Tamaño fijo para escritorio */
+        margin-left: 20px;
+    }
+
+    nav {
+        position: static; /* Quita el lateral de tablet */
+        width: 100%;     /* Todo el ancho */
+        background-color: black;
+        margin-top: 20px;
+    }
+
+    nav ul {
+        flex-direction: row; /* Vuelve a fila */
+        justify-content: center; /* Links centrados bajo el logo */
+    }
+
+    nav ul li a { color: white; }
+
+    footer {
+        display: flex; /* Centrado en desktop */
+    }
+}
